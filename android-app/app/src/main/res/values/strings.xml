@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Liquid Glass Keyboard</string>
+    <string name="ime_name">Liquid Glass Keyboard</string>
+    <string name="subtype_en_us">English (US)</string>
+    <string name="subtype_es_es">Español</string>
+    <string name="subtype_fr_fr">Français</string>
+    <string name="subtype_de_de">Deutsch</string>
+</resources>

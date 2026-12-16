@@ -1,0 +1,6 @@
+{
+  "name": "Liquid Glass Keyboard",
+  "description": "Liquid Glass Keyboard Studio and Native Android InputMethodService with real-time optical glass refraction, three keyboard experience presets, custom transparent backgrounds, and SFNT emoji font integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
