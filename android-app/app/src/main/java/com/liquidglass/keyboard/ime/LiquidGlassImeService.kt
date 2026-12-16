@@ -61,11 +61,25 @@ class LiquidGlassImeService : InputMethodService(), LifecycleOwner, SavedStateRe
         }
     }
 
+    private var prefs: android.content.SharedPreferences? = null
+    private val prefListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { sp, key ->
+        if (key == "active_preset_id") {
+            val id = sp.getString("active_preset_id", null)
+            val found = BuiltInPresets.ALL.find { it.id == id }
+            if (found != null) currentPreset.value = found
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         savedStateController.performRestore(null)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
         fontManager = FontAndEmojiManager(this)
+        prefs = getSharedPreferences("liquid_glass_prefs", Context.MODE_PRIVATE).also { sp ->
+            val savedId = sp.getString("active_preset_id", null)
+            BuiltInPresets.ALL.find { it.id == savedId }?.let { currentPreset.value = it }
+            sp.registerOnSharedPreferenceChangeListener(prefListener)
+        }
         clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         clipboardManager?.addPrimaryClipChangedListener(clipListener)
     }
@@ -73,6 +87,10 @@ class LiquidGlassImeService : InputMethodService(), LifecycleOwner, SavedStateRe
     override fun onCreateInputView(): View {
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+        window?.window?.decorView?.let { decor ->
+            decor.setViewTreeLifecycleOwner(this)
+            decor.setViewTreeSavedStateRegistryOwner(this)
+        }
         val typeface = fontManager.buildKeyboardTypeface(useRepoEmojiFont = true)
 
         return ComposeView(this).apply {
@@ -107,6 +125,7 @@ class LiquidGlassImeService : InputMethodService(), LifecycleOwner, SavedStateRe
     }
 
     override fun onDestroy() {
+        prefs?.unregisterOnSharedPreferenceChangeListener(prefListener)
         clipboardManager?.removePrimaryClipChangedListener(clipListener)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
         super.onDestroy()

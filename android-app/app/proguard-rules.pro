@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keepclassmembers class com.liquidglass.keyboard.** { *; }
+-dontwarn androidx.**
