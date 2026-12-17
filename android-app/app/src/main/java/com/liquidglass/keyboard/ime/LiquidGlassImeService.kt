@@ -48,6 +48,7 @@ class LiquidGlassImeService : InputMethodService(), LifecycleOwner, SavedStateRe
     private val clipListener = ClipboardManager.OnPrimaryClipChangedListener {
         if (isPasswordActive.value) return@OnPrimaryClipChangedListener
         val clip = clipboardManager?.primaryClip ?: return@OnPrimaryClipChangedListener
+        if (clip.itemCount == 0) return@OnPrimaryClipChangedListener
         val desc = clip.description
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             desc.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true

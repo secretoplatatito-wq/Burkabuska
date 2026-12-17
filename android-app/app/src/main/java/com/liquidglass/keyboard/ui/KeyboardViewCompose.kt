@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.Typeface as ComposeTypeface
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.liquidglass.keyboard.model.KeyboardPresetModel
@@ -54,7 +55,7 @@ fun LiquidGlassKeyboardContent(
     else Color.White.copy(alpha = 0.76f)
     val textColor = if (isDark) Color(0xFFF8FAFC) else Color(0xFF0F172A)
     val edgeColor = Color.White.copy(alpha = glass.edgeBrightness * 0.65f)
-    val emojiFamily = remember(emojiTypeface) { FontFamily(emojiTypeface) }
+    val emojiFamily = remember(emojiTypeface) { FontFamily(ComposeTypeface(emojiTypeface)) }
 
     Column(
         modifier = Modifier
